@@ -8,14 +8,25 @@ const connection = mysql.createConnection({
     database: 'college'
 });
 
+function getRandomUser() {
+    return [
+        faker.string.uuid(),
+        faker.internet.username(),
+        faker.internet.email(),
+        faker.internet.password(),
+    ];
+}
+
 let q = "INSERT INTO user (id, username, email, password) VALUES ?";
-let users =[
-     ["123b", "123_newuserb", "abc@gamil.comb","abcb"],
- ["123c", "123_newuserc", "abc@gamil.comc","abcc"],
-];
+
+let data = [];
+
+for(let i=0; i<= 100; i++){
+    data.push(getRandomUser());
+}
 
 try {
-    connection.query(q,[users], (err, result) => {
+    connection.query(q,[data], (err, result) => {
         if (err) throw err;
         console.log(result);
         
@@ -26,3 +37,5 @@ try {
 
 
 connection.end();
+
+
