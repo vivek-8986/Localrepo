@@ -17,14 +17,22 @@ const userSchema = new mongoose.Schema({
 const User  = mongoose.model("User", userSchema);
 
 
+User.findOne({age: {$gt:40}})
+    .then((res) => {
+        console.log(res);
+    })
+    .catch((err) => {
+        console.log(err);
+    });
 
-User.insertMany([
-    { name:"Ramu",email:"Ramu@gmail.com",age: 34},
-    { name:"Mira",email:"Mira@gmail.com",age: 50},
-    { name:"kunal",email:"Kunal@gmail.com",age: 23},
-]).then((res) => {
-    console.log(res);
-});
+
+// User.insertMany([
+//     { name:"Ramu",email:"Ramu@gmail.com",age: 34},
+//     { name:"Mira",email:"Mira@gmail.com",age: 50},
+//     { name:"kunal",email:"Kunal@gmail.com",age: 23},
+// ]).then((res) => {
+//     console.log(res);
+// });
 
 // const user2 = new User({
 //     name: "Rahul",
