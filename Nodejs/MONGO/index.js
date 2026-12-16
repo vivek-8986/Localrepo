@@ -14,18 +14,27 @@ const userSchema = new mongoose.Schema({
     age: Number,
 }); 
 
-const User = mongoose.model("User", userSchema);
+const User  = mongoose.model("User", userSchema);
 
 
-const user2 = new User({
-    name: "Rahul",
-    email:"rahul@singh.in",
-    age: 14,
-});
-user2.save()
-.then((res) => {
+
+User.insertMany([
+    { name:"Ramu",email:"Ramu@gmail.com",age: 34},
+    { name:"Mira",email:"Mira@gmail.com",age: 50},
+    { name:"kunal",email:"Kunal@gmail.com",age: 23},
+]).then((res) => {
     console.log(res);
-})
-.catch((err) =>{
-    console.log(err);
 });
+
+// const user2 = new User({
+//     name: "Rahul",
+//     email:"rahul@singh.in",
+//     age: 14,
+// });
+// user2.save()
+// .then((res) => {
+//     console.log(res);
+// })
+// .catch((err) =>{
+//     console.log(err);
+// });
