@@ -17,13 +17,22 @@ const userSchema = new mongoose.Schema({
 const User  = mongoose.model("User", userSchema);
 
 
-User.findOne({age: {$gt:40}})
-    .then((res) => {
-        console.log(res);
-    })
-    .catch((err) => {
-        console.log(err);
-    });
+User.findOneAndUpdate({name:"Mira"},{ age: 45},{new:true})
+.then((res) => {
+    console.log(res);
+
+})
+.catch((err) => {
+    console.log(err);
+});
+
+// User.findOne({age: {$gt:40}})
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
 
 
 // User.insertMany([
