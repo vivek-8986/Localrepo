@@ -16,15 +16,23 @@ const userSchema = new mongoose.Schema({
 
 const User  = mongoose.model("User", userSchema);
 
-
-User.findOneAndUpdate({name:"Mira"},{ age: 45},{new:true})
+User.findByIdAndDelete("6b222ef4e788bad40da7f342")
 .then((res) => {
     console.log(res);
-
 })
 .catch((err) => {
     console.log(err);
 });
+
+
+// User.findOneAndUpdate({name:"Mira"},{ age: 45},{new:true})
+// .then((res) => {
+//     console.log(res);
+
+// })
+// .catch((err) => {
+//     console.log(err);
+// });
 
 // User.findOne({age: {$gt:40}})
 //     .then((res) => {
