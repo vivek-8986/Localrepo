@@ -37,16 +37,25 @@ const bookSchema = new mongoose.Schema({
 
 const Book = mongoose.model("Book",bookSchema);
 
-let book1 = new Book({
-    title:"Gone Girld",
-    
-    price:"43",
-    genre: ["comics","superheroes","fiction"],
-})
-book1.save()
+Book.findByIdAndUpdate("6b22ade825471b1e14909449",{price:-100},{runValidators:true})
 .then((res) => {
     console.log(res);
 })
-.catch((err)=>{
+.catch((err) => {
     console.log(err);
 });
+
+
+// let book1 = new Book({
+//     title:"Gone Girld",
+    
+//     price:"43",
+//     genre: ["comics","superheroes","fiction"],
+// })
+// book1.save()
+// .then((res) => {
+//     console.log(res);
+// })
+// .catch((err)=>{
+//     console.log(err);
+// });
