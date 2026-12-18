@@ -17,8 +17,6 @@ main().then( () => {
 
 async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/whatsapp');
-
- 
 }
 
 let chat1 = new Chat({
