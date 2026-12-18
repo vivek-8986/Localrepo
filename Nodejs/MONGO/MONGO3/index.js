@@ -2,6 +2,9 @@ const express = require("express");
 const app = express();
 const mongoose = require('mongoose');
 const path = require("path");
+const Chat = require("./models/chat.js");
+
+
 app.set("views",path.join(__dirname,"views"));
 app.set("view engine","ejs");
 
@@ -17,6 +20,17 @@ async function main() {
 
  
 }
+
+let chat1 = new Chat({
+    from:"neha",
+    to:"puja",
+    msg:"send me your photoes",
+    created_at: new Date(),
+});
+
+chat1.save().then((res) => {
+    console.log(res);
+});
 
 
 app.get("/",(req,res) => {
