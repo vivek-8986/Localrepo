@@ -7,7 +7,7 @@ const Chat = require("./models/chat.js");
 
 app.set("views",path.join(__dirname,"views"));
 app.set("view engine","ejs");
-
+app.use(express.static(path.join(__dirname,"public")));
 
 
 main().then( () => {
@@ -18,17 +18,28 @@ main().then( () => {
 async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/whatsapp');
 }
+// Index route
 
-let chat1 = new Chat({
-    from:"neha",
-    to:"puja",
-    msg:"send me your photoes",
-    created_at: new Date(),
+
+
+app.get("/chats", async (req, res) => {
+    let chats = await Chat.find();
+
+    console.log(chats);
+
+    res.render("index.ejs", { chats });
 });
 
-chat1.save().then((res) => {
-    console.log(res);
-});
+// let chat1 = new Chat({
+//     from:"neha",
+//     to:"puja",
+//     msg:"send me your photoes",
+//     created_at: new Date(),
+// });
+
+// chat1.save().then((res) => {
+//     console.log(res);
+// });
 
 
 app.get("/",(req,res) => {
