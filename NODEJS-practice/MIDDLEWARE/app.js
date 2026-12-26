@@ -9,16 +9,33 @@ const app = express();
 //     console.log("Hi, I am 2nd middleware");
 //     next();
 // });
-app.use((req,res,next) => {
-    req.time = Date.now();
-    console.log(req.method,req.hostname,req.path,req.time);
-    next();
+
+
+
+// app.use((req,res,next) => {
+//     req.time = Date.now();
+//     console.log(req.method,req.hostname,req.path,req.time);
+//     next();
+// });
+
+// app.use((req,res,next) => {
+//     console.log(req.method);
+//     next();
+// });
+
+
+accesstoken = (req,res,next)=> {
+    let {token} = req.query;
+    if(token === "giveaccess"){
+        next();
+    }
+    res.send("ACCESS DENIED");
+};
+
+app.get("/api",accesstoken,(req,res) => {
+    res.send("data");
 });
 
-app.use((req,res,next) => {
-    console.log(req.method);
-    next();
-});
 
 app.get("/",(req,res) => {
     res.send("hi i am root");
@@ -28,6 +45,11 @@ app.get("/random",(req,res) => {
     res.send("this is a random page");
 
 });
+
+// 404
+app.use((req,res) => {
+    res.send("page not found!");
+})
 
 app.listen(8080, () => {
     console.log("server is listening at port 8080");
