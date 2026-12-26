@@ -33,8 +33,12 @@ accesstoken = (req,res,next)=> {
 };
 
 app.get("/api",accesstoken,(req,res) => {
-    res.send("data");
+    throw new Error("ACCESS DENIED");
 });
+
+app.get("/wrong",(req,res) => {
+    abcd = abcd;
+})
 
 
 app.get("/",(req,res) => {
@@ -45,7 +49,15 @@ app.get("/random",(req,res) => {
     res.send("this is a random page");
 
 });
+app.use((err,req,res,next) => {
+    console.log("-------EROOR--------");
+    next(err);
+});
 
+app.use((err,req,res,next) => {
+    console.log("-------EROOR2--------");
+    next(err);
+});
 // 404
 app.use((req,res) => {
     res.send("page not found!");
