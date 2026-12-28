@@ -5,6 +5,7 @@ const path = require("path");
 const Chat = require("./models/chat.js");
 const methodOverride = require("method-override");
 app.use(methodOverride("_method"));
+const ExpressError = require("./ExpressError");
 
 
 app.set("views",path.join(__dirname,"views"));
@@ -36,6 +37,7 @@ app.get("/chats", async (req, res) => {
 
 // New Route
 app.get("/chats/new",(req,res) => {
+    throw new ExpressError(404,"Page not found");
     res.render("new.ejs");
 });
 
@@ -58,6 +60,16 @@ app.post("/chats", (req,res)=>{
     
     res.redirect("/chats");
 });
+
+app.get("/chats/:id",async(req,res,next)=> {
+    let {id} = req.params;
+    let chat = await Chat.findById(id);
+    if(!chat){
+       next( new ExpressError(504,"Chat not find"));
+    }
+    res.render("edit.ejs",{chat});
+})
+
 
 // Edit route
 app.get("/chats/:id/edit", async(req,res) => {
@@ -90,6 +102,11 @@ app.delete("/chats/:id",async (req,res) => {
 
 app.get("/",(req,res) => {
     res.send("root is working");
+});
+
+app.use((err, req, res,next) => {
+    let { status = 500, message = "Some Error Occured"} = err;
+    res.status(status).send(message);
 });
 
 app.listen(8080,() => {
