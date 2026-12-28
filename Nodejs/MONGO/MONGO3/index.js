@@ -27,60 +27,72 @@ async function main() {
 
 
 app.get("/chats", async (req, res) => {
-    let chats = await Chat.find();
-
-    // console.log(chats);
+    try{
+        let chats = await Chat.find();
 
     res.render("index.ejs", { chats });
+    }
+    catch(err){
+        next(err);
+    }
 });
 
 
 // New Route
 app.get("/chats/new",(req,res) => {
-    throw new ExpressError(404,"Page not found");
+    // throw new ExpressError(404,"Page not found");
     res.render("new.ejs");
 });
 
-app.post("/chats", (req,res)=>{
-    let {from, to,msg } = req.body;
+app.post("/chats", async(req,res,next) => {
+    try{
+        let {from, to,msg } = req.body;
     let newChat = new Chat({
         from: from,
         to:to,
         msg:msg,
         created_at:new Date(),
     });
-    newChat
-    .save()
-    .then((res) => {
-        console.log("chat was saved");
-    })
-    .catch((err) => {
-        console.log(err)
-    });
-    
+    await newChat.save();
     res.redirect("/chats");
+    }
+    catch(err){
+        next(err);
+    }
+    
 });
 
 app.get("/chats/:id",async(req,res,next)=> {
-    let {id} = req.params;
+    try{
+        let {id} = req.params;
     let chat = await Chat.findById(id);
     if(!chat){
        next( new ExpressError(504,"Chat not find"));
     }
     res.render("edit.ejs",{chat});
+    }catch(err){
+        next(err);
+    }
+    
 })
 
 
 // Edit route
 app.get("/chats/:id/edit", async(req,res) => {
-    let {id} = req.params;
+    try{
+        let {id} = req.params;
     let chat = await Chat.findById(id);
     res.render("edit.ejs",{chat});
+    }catch(err){
+        next(err);
+    }
+    
 })
 
 // Update Route
 app.put("/chats/:id",async (req, res) => {
-    let {id}= req.params ;
+    try{
+        let {id}= req.params ;
     let {msg: newMsg } = req.body;
     let updatedChat = await Chat.findByIdAndUpdate(
         id,
@@ -89,14 +101,25 @@ app.put("/chats/:id",async (req, res) => {
     );
     console.log(updatedChat);
     res.redirect("/chats");
+    }
+    catch(err){
+        next(err);
+    }
+    
 })
 
 // Delete Route
 app.delete("/chats/:id",async (req,res) => {
-    let {id} = req.params;
+    try{
+        let {id} = req.params;
     let deletedChat = await Chat.findByIdAndDelete(id);
     console.log(deletedChat);
     res.redirect("/chats");
+    }
+    catch(err){
+        next(err);
+    }
+    
 })
 
 
